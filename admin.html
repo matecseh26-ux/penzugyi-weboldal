@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adminisztráció | Pénzügyi weboldal</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div id="loginSection" class="login-container">
+        <div class="login-box">
+            <h1>Üdvözlünk!</h1>
+            <p>Adminisztrátori bejelentkezés</p>
+
+            <form id="loginForm">
+                <label for="loginEmail">E-mail-cím</label>
+                <input type="email" id="loginEmail"
+                       placeholder="E-mail-cím" required>
+
+                <label for="loginPassword">Jelszó</label>
+                <input type="password" id="loginPassword"
+                       placeholder="Jelszó" required>
+
+                <button type="submit">Bejelentkezés</button>
+                <p id="loginError" class="error"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminSection" class="admin-container" hidden>
+
+        <header class="admin-header">
+            <div>
+                <h1>Vezérlőpult</h1>
+                <p>Pénzügyi weboldal – Jelentkezések</p>
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                Kijelentkezés
+            </button>
+        </header>
+
+        <main>
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Összes jelentkező</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Új jelentkezések</span>
+                    <strong id="newCount">0</strong>
+                </div>
+            </div>
+
+            <div class="list-header">
+                <h2>Jelentkezők</h2>
+                <button id="refreshButton">Frissítés</button>
+            </div>
+
+            <p id="statusMessage"></p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>Telefonszám</th>
+                            <th>Születési dátum</th>
+                            <th>E-mail</th>
+                            <th>Megjegyzés</th>
+                            <th>Dátum</th>
+                            <th>Állapot</th>
+                            <th>Művelet</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicantsTable"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>
